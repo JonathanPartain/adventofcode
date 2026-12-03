@@ -4,6 +4,7 @@ import "os"
 import "log"
 import "bufio"
 import "slices"
+import "time"
 
 type corner struct {
     x int
@@ -19,6 +20,7 @@ type box struct {
 }
 
 func main() {
+    start := time.Now()
     file, err := os.Open("input.txt")
     if err != nil {
         log.Fatal(err)
@@ -40,9 +42,11 @@ func main() {
         line++
     }
     part1_boxes := part1(corners, width)
+    p1 := time.Now()
     part2_boxes := part2(corners, width)
-    fmt.Println("Part 1:", part1_boxes)
-    fmt.Println("Part 2:", part2_boxes + part1_boxes)
+    p2 := time.Now()
+    fmt.Println("Part 1:", part1_boxes, "Time:", p1.Sub(start))
+    fmt.Println("Part 2:", part2_boxes + part1_boxes, "Time:", p2.Sub(start))
 }
 func part1(corners []corner, width int) int {
     boxes := []box{}
@@ -86,10 +90,14 @@ func part2(corners []corner, width int) int {
                 if index == 0 || offset == 0 {
                     continue
                 }
-
+                // early exit to save time if the box is too big to fit in the grid
+                if c.x + index >= width || c.y + index >= width || c.x - offset < 0 || c.y + offset + index >= width {
+                    continue
+                }
                 topRight := corner{x: c.x + index, y: c.y + offset}
                 bottomLeft := corner{x: c.x - offset, y: c.y + index }
                 bottomRight := corner{x: c.x + index - offset, y: c.y + offset + index }
+
                 if slices.Contains(corners, topRight) && slices.Contains(corners, bottomLeft) && slices.Contains(corners, bottomRight) {
                     tmpBox.topRight = topRight
                     tmpBox.bottomLeft = bottomLeft
