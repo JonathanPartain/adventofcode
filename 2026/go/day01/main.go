@@ -5,6 +5,7 @@ import "log"
 import "bufio"
 import "sort"
 import "strconv"
+import "time"
 
 type entry struct 
 {
@@ -17,6 +18,7 @@ func main() {
 }
 
 func part1_part2() {
+    start := time.Now()
     file, err := os.Open("input.txt")
     if err != nil {
         log.Fatal(err)
@@ -64,6 +66,8 @@ func part1_part2() {
         part1_total *= i
     }
     fmt.Printf("part 1: %v\n", part1_total)
+    p1 := time.Now()
+    fmt.Println("Part 1 Time:", p1.Sub(start))
 
     part2_total := 1
     for _, e := range bot_n{
@@ -76,5 +80,7 @@ func part1_part2() {
     }
     
     fmt.Printf("part 2: %v\n", part2_total)
+    p2 := time.Now()
+    fmt.Println("Part 2 Time:", p2.Sub(p1))
 }
 

@@ -46,7 +46,7 @@ func main() {
     part2_boxes := part2(corners, width)
     p2 := time.Now()
     fmt.Println("Part 1:", part1_boxes, "Time:", p1.Sub(start))
-    fmt.Println("Part 2:", part2_boxes + part1_boxes, "Time:", p2.Sub(start))
+    fmt.Println("Part 2:", part2_boxes + part1_boxes, "Time:", p2.Sub(p1))
 }
 func part1(corners []corner, width int) int {
     boxes := []box{}

@@ -3,8 +3,7 @@ import "fmt"
 import "os"
 import "log"
 import "bufio"
-//import "sort"
-//import "strconv"
+import "time"
 
 type Node struct  {
     data rune
@@ -17,6 +16,7 @@ type LinkedList struct {
 }
 
 func main() {
+    start := time.Now()
     list := LinkedList{head: &Node{data: 'r'}}
     current := list.head
 
@@ -27,7 +27,11 @@ func main() {
     }
     current.next = list.head // Close the circle.
     part1(list)
+    p1 := time.Now()
     part2(list)
+    p2 := time.Now()
+    fmt.Println("Part 1 Time:", p1.Sub(start))
+    fmt.Println("Part 2 Time:", p2.Sub(p1))
 
 }
 
